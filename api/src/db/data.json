@@ -1,0 +1,141 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Demo User",
+      "email": "demo@example.com",
+      "role": "student"
+    },
+    {
+      "id": "TE2flPanQDSt56VKsBb7DrS3eUg1",
+      "email": "anuragmishrasnag06082004@gmail.com",
+      "name": "Anurag",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2025-12-08T20:14:20.282Z"
+    },
+    {
+      "id": "fEkhQSigzEf5NsVfhz0krGQTvjf2",
+      "email": "jatin@gmail.com",
+      "name": "jatin",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2025-12-08T20:20:17.558Z"
+    },
+    {
+      "id": "s6oDHgcPL1cwdwrCooaO8UF4WU43",
+      "email": "atul01@gmail.com",
+      "name": "Atul",
+      "displayName": "Atul",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2025-12-08T21:36:03.932Z"
+    },
+    {
+      "id": "QfVH78lAkHWhQo155gVLVcAmf542",
+      "email": "atulkumarrawat74@gmail.com",
+      "name": "atulkumarrawat74",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2025-12-09T08:09:39.453Z"
+    },
+    {
+      "id": "fMVkL1r1EOMEX82MBZzBRCmTkt53",
+      "email": "atul@gmail.com",
+      "name": "atul",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2025-12-09T08:12:13.717Z"
+    },
+    {
+      "id": "Z1lTHK8oTDOP1cNNqFN13wa2IUz2",
+      "email": "atul2004@gmail.com",
+      "name": "Atul",
+      "displayName": "Atul",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2025-12-10T15:01:15.213Z"
+    }
+  ],
+  "posts": [
+    {
+      "_id": "post-1",
+      "authorId": "user-1",
+      "authorName": "Demo User",
+      "content": "Welcome to the Gamified Learning Platform! This post is stored in the local file database.",
+      "upvotes": [],
+      "downvotes": [],
+      "replies": [],
+      "createdAt": "2025-12-08T19:43:58.928Z",
+      "updatedAt": "2025-12-08T19:43:58.929Z",
+      "subjectTag": "Welcome"
+    }
+  ],
+  "sessions": {},
+  "subjects": [
+    {
+      "id": "math",
+      "name": "Mathematics"
+    },
+    {
+      "id": "science",
+      "name": "Science"
+    },
+    {
+      "id": "history",
+      "name": "History"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch-1",
+      "subjectId": "science",
+      "title": "Photosynthesis",
+      "order": 1
+    },
+    {
+      "id": "ch-2",
+      "subjectId": "math",
+      "title": "Algebra Basics",
+      "order": 1
+    }
+  ],
+  "missions": [
+    {
+      "id": "m-1",
+      "chapterId": "ch-1",
+      "title": "Introduction to Photosynthesis",
+      "description": "Learn how plants make their own food.",
+      "lessonContent": "Photosynthesis is the process used by plants, algae and certain bacteria to harness energy from sunlight and turn it into chemical energy.",
+      "quizQuestions": [
+        {
+          "question": "What do plants need for photosynthesis?",
+          "options": [
+            "Sunlight, Water, CO2",
+            "Sugar, Spice, Everything Nice",
+            "Moonlight, Soil, Oxygen"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "gameIdea": {
+        "title": "Leaf Lab",
+        "materials": [
+          "Leaf",
+          "Water",
+          "Glass"
+        ],
+        "steps": [
+          "Put leaf in water",
+          "Watch bubbles form"
+        ]
+      }
+    }
+  ]
+}
