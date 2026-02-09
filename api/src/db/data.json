@@ -61,6 +61,17 @@
       "level": 1,
       "xp": 0,
       "createdAt": "2025-12-10T15:01:15.213Z"
+    },
+    {
+      "id": "test-user-123",
+      "email": "testuser@example.com",
+      "name": "Test User",
+      "displayName": "Test User",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2025-12-19T15:07:38.806Z",
+      "grade": 10
     }
   ],
   "posts": [
