@@ -1,6 +1,7 @@
 "use client";
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, User } from "firebase/auth";
+import { connectAuthEmulator } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAxk1bjikNTW57l-krY73yLLSAPp-02QFk",
@@ -17,6 +18,28 @@ export function getFirebaseApp() {
 }
 
 export const auth = getAuth(getFirebaseApp());
+
+// ✅ Connect to Firebase Emulator in development
+if (typeof window !== "undefined") {
+  const isDevelopment = process.env.NODE_ENV === "development";
+  const isLocalhost = 
+    window.location.hostname === "localhost" || 
+    window.location.hostname === "127.0.0.1";
+
+  if (isDevelopment && isLocalhost) {
+    try {
+      connectAuthEmulator(auth, "http://localhost:9099", { 
+        disableWarnings: true 
+      });
+      console.log("🔥 Firebase Emulator connected (port 9099)");
+    } catch (error: any) {
+      // Emulator already connected or not running
+      if (!error.message?.includes("already connected")) {
+        console.warn("⚠️ Firebase Emulator not available, using production Firebase");
+      }
+    }
+  }
+}
 
 export async function signInWithGoogleAndGetIdToken(): Promise<string> {
   const provider = new GoogleAuthProvider();
