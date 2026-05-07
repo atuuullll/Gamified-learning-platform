@@ -1,8 +1,10 @@
 "use client";
 import axios from "axios";
 import { auth } from "./FirebaseClient";
+import { onAuthStateChanged } from "firebase/auth";
+import type { User as FirebaseUser } from "firebase/auth";
 
-interface User {
+export interface User {
   id: string;
   uid?: string;
   name: string;
@@ -22,8 +24,32 @@ export const api = axios.create({
   headers: { "Content-Type": "application/json" }
 });
 
+async function waitForFirebaseUser(): Promise<FirebaseUser | null> {
+  if (auth.currentUser) {
+    return auth.currentUser;
+  }
+
+  if (typeof auth.authStateReady === "function") {
+    await auth.authStateReady();
+    return auth.currentUser;
+  }
+
+  return new Promise<FirebaseUser | null>((resolve) => {
+    const timeoutId = window.setTimeout(() => {
+      unsubscribe();
+      resolve(auth.currentUser);
+    }, 2000);
+
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      window.clearTimeout(timeoutId);
+      unsubscribe();
+      resolve(user);
+    });
+  });
+}
+
 api.interceptors.request.use(async (config) => {
-  const user = auth.currentUser;
+  const user = await waitForFirebaseUser();
   if (user) {
     config.headers['x-user-id'] = user.uid;
   }
@@ -46,11 +72,12 @@ export async function onboardingApi(grade: number) {
 }
 
 // --- Community ---
-interface Post {
+export interface Post {
   _id: string;
   authorId: string;
   authorName: string;
   displayName?: string;
+  photoURL?: string;
   content: string;
   attachmentUrl?: string;
   attachmentType?: string;
@@ -58,7 +85,7 @@ interface Post {
   subjectTag?: string;
   upvotes: string[];
   downvotes: string[];
-  replies: any[];
+  replies: Reply[];
   createdAt: string;
   updatedAt: string;
 }
@@ -91,10 +118,14 @@ interface Reply {
   _id: string;
   authorId: string;
   authorName: string;
+  displayName?: string;
+  photoURL?: string;
   content: string;
   createdAt: string;
   updatedAt: string;
 }
+
+export type { Reply };
 
 export async function upvote(postId: string, userId: string) {
   const { data } = await api.post(`/api/v1/community/posts/${postId}/upvote`, { userId });
@@ -136,15 +167,41 @@ interface Chapter {
   order: number;
 }
 
-interface Mission {
+interface QuizQuestion {
+  question: string;
+  options: string[];
+  answer: string;
+}
+
+interface GameIdea {
+  [key: string]: string | number | boolean;
+}
+
+interface Lesson {
   id: string;
   chapterId: string;
   title: string;
   description?: string;
   type: string;
   lessonContent?: string;
-  quizQuestions?: any[];
-  gameIdea?: any;
+  quizQuestions?: QuizQuestion[];
+  gameIdea?: GameIdea;
+  createdAt: string;
+}
+
+interface Mission {
+  id: string;
+  chapterId: string;
+  title: string;
+  description?: string;
+  type: "lesson_quiz" | "game" | "project";
+  lessonContent?: string;
+  quizQuestions?: QuizQuestion[];
+  gameIdea?: {
+    title: string;
+    materials: string[];
+    steps: string[];
+  };
   createdAt: string;
 }
 
@@ -188,5 +245,3 @@ export async function generateMissionApi(payload: {
   const { data } = await api.post("/api/v1/content/generate-mission", payload);
   return data as { message: string; missionId: string; data: Mission };
 }
-
-

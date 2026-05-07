@@ -115,7 +115,7 @@ export default function SubjectPage({ params }: PageParams) {
                             <div className="bg-card/80 backdrop-blur-sm rounded-2xl p-8 text-center shadow-lg border border-border">
                                 <BookOpen className="w-16 h-16 text-muted mx-auto mb-4" />
                                 <h3 className="text-xl font-semibold text-foreground mb-2">No chapters available</h3>
-                                <p className="text-muted-foreground">Chapters for this subject will appear here once they're generated.</p>
+                                <p className="text-muted-foreground">Chapters for this subject will appear here once they&apos;re generated.</p>
                             </div>
                         ) : (
                             chapters.map((chapter, index) => (

@@ -1,7 +1,7 @@
-import express from 'express';
+import express, { Router } from 'express';
 import * as communityController from '../controllers/community.controller.js';
 
-const router = express.Router();
+const router: Router = express.Router();
 
 router.get('/posts', communityController.getPosts);
 router.post('/posts', communityController.createPost);

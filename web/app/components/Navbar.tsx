@@ -44,38 +44,38 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 h-16 border-b border-border/60 bg-background/90 backdrop-blur-xl transition-shadow duration-300 ${
         scrolled
-          ? "h-16 bg-background/80 backdrop-blur-md border-b shadow-sm"
-          : "h-20 bg-transparent"
+          ? "shadow-sm"
+          : "shadow-none"
       }`}
     >
       <nav className="max-w-7xl mx-auto h-full flex items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2 font-extrabold text-2xl bg-gradient-to-r from-gradient-start to-gradient-end bg-clip-text text-transparent hover:scale-105 transition-transform duration-300"
+          className="group flex shrink-0 items-center gap-2 font-extrabold text-xl sm:text-2xl bg-gradient-to-r from-gradient-start to-gradient-end bg-clip-text text-transparent hover:scale-[1.02] transition-transform duration-300"
         >
-          <div className="w-10 h-10 bg-gradient-to-br from-gradient-start to-gradient-end rounded-xl flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform duration-300">
+          <div className="w-10 h-10 shrink-0 bg-gradient-to-br from-gradient-start to-gradient-end rounded-xl flex items-center justify-center shadow-lg group-hover:rotate-6 transition-transform duration-300">
             <BookOpen className="w-6 h-6 text-white" />
           </div>
           EduManthan
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden md:flex items-center gap-4 lg:gap-6">
           {isAuthed && (
             <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-full border border-border/50">
               <Link
                 href="/community"
-                className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-background transition-all duration-300"
+                className="flex items-center gap-2 px-3 lg:px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-background transition-all duration-300"
               >
                 <Users className="w-4 h-4" />
                 Community
               </Link>
               <Link
                 href="/dashboard"
-                className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-background transition-all duration-300"
+                className="flex items-center gap-2 px-3 lg:px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-background transition-all duration-300"
               >
                 <LayoutDashboard className="w-4 h-4" />
                 Dashboard
@@ -83,7 +83,7 @@ export default function Navbar() {
             </div>
           )}
 
-          <div className="flex items-center gap-3 pl-6 border-l border-border/50">
+          <div className="flex items-center gap-3 pl-4 lg:pl-6 border-l border-border/50">
             <ModeToggle />
             
             {!isAuthed ? (

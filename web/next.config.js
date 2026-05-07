@@ -7,14 +7,19 @@ const __dirname = path.dirname(__filename);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // experimental: {
-  //   turbopack: {
-  //     // Force Turbopack to treat this app folder as the workspace root.
-  //     // This prevents Turbopack from incorrectly selecting a parent folder
-  //     // that contains a different package.json (and a different "type").
-  //     root: path.resolve(__dirname),
-  //   },
-  // },
+  turbopack: {
+    root: path.resolve(__dirname),
+  },
+  async rewrites() {
+    const apiUrl = process.env.API_INTERNAL_URL || "http://localhost:5000";
+
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${apiUrl}/api/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

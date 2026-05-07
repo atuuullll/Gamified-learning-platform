@@ -1,36 +1,11 @@
 "use client"
 import { useEffect, useMemo, useState } from "react"
 import { addReply, listReplies, upvote, downvote, getSession, getPostById } from "../../components/api"
+import type { Post, Reply, User } from "../../components/api"
 import { useParams } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, MessageCircle, ThumbsUp, ThumbsDown, Send, Hash, Users, ImageIcon } from "lucide-react"
-
-type Reply = {
-  id: string
-  authorId: string
-  authorName?: string
-  authorDisplayName?: string
-  authorPhotoURL?: string
-  content: string
-  createdAt?: string
-}
-type Post = {
-  id: string
-  authorId: string
-  authorName?: string
-  authorDisplayName?: string
-  authorPhotoURL?: string
-  content: string
-  attachmentUrl?: string
-  attachmentType?: string
-  attachmentPublicId?: string
-  subjectTag?: string
-  upvoteCount: number
-  downvoteCount: number
-  replyCount: number
-  createdAt?: string
-}
 
 export default function PostDetailPage() {
   const params = useParams<{ postId: string }>()
@@ -55,17 +30,16 @@ export default function PostDetailPage() {
       setLoading(true)
       try {
         const postData = await getPostById(postId)
-        setPost(postData as Post)
+        setPost(postData)
         const rr = await listReplies(postId)
         setReplies(rr as Reply[])
         const session = await getSession()
-        if (session?.message?.isAuthenticated) {
-          const u: User = session.message.user
+        if (session?.message?.isAuthenticated && session.message.user) {
+          const u = session.message.user
           setUser({
-            id: u?.id || u?._id || u?.uid || "",
+            id: u.id || "",
             name: u?.name,
             displayName: u?.displayName,
-            username: u?.username,
             email: u?.email,
           })
         }
@@ -100,14 +74,14 @@ export default function PostDetailPage() {
 
   async function handleUpvote() {
     if (!user?.id || !post) return
-    await upvote(post.id, user.id)
+    await upvote(post._id, user.id)
     const updatedPost = await getPostById(postId)
     setPost(updatedPost as Post)
   }
 
   async function handleDownvote() {
     if (!user?.id || !post) return
-    await downvote(post.id, user.id)
+    await downvote(post._id, user.id)
     const updatedPost = await getPostById(postId)
     setPost(updatedPost as Post)
   }
@@ -166,9 +140,9 @@ export default function PostDetailPage() {
           <div className="p-6 sm:p-8">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-14 h-14 rounded-full overflow-hidden bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center flex-shrink-0">
-                {post.authorPhotoURL ? (
+                {post.photoURL ? (
                   <Image
-                    src={post.authorPhotoURL || "/placeholder.svg"}
+                    src={post.photoURL || "/placeholder.svg"}
                     alt="avatar"
                     width={56}
                     height={56}
@@ -176,7 +150,7 @@ export default function PostDetailPage() {
                   />
                 ) : (
                   <span className="text-white font-bold text-xl">
-                    {(post.authorDisplayName || post.authorName || "A").charAt(0).toUpperCase()}
+                    {(post.displayName || post.authorName || "A").charAt(0).toUpperCase()}
                   </span>
                 )}
               </div>
@@ -184,7 +158,7 @@ export default function PostDetailPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-3 mb-2">
                   <span className="font-bold text-gray-900 text-lg">
-                    {post.authorDisplayName || post.authorName || "Anonymous"}
+                    {post.displayName || post.authorName || "Anonymous"}
                   </span>
                   {post.subjectTag && (
                     <span className="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
@@ -229,7 +203,7 @@ export default function PostDetailPage() {
                 <div className="p-2 rounded-xl group-hover:bg-green-100 transition-colors">
                   <ThumbsUp className="w-5 h-5" />
                 </div>
-                <span className="font-semibold">{post.upvoteCount || 0} helpful</span>
+                <span className="font-semibold">{post.upvotes?.length || 0} helpful</span>
               </button>
 
               <button
@@ -239,7 +213,7 @@ export default function PostDetailPage() {
                 <div className="p-2 rounded-xl group-hover:bg-red-100 transition-colors">
                   <ThumbsDown className="w-5 h-5" />
                 </div>
-                <span className="font-semibold">{post.downvoteCount || 0}</span>
+                <span className="font-semibold">{post.downvotes?.length || 0}</span>
               </button>
 
               <div className="flex items-center gap-2 text-gray-600">
@@ -299,14 +273,14 @@ export default function PostDetailPage() {
 
           {replies.map((reply) => (
             <div
-              key={reply.id}
+              key={reply._id}
               className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20"
             >
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0">
-                  {reply.authorPhotoURL ? (
+                  {reply.photoURL ? (
                     <Image
-                      src={reply.authorPhotoURL || "/placeholder.svg"}
+                      src={reply.photoURL || "/placeholder.svg"}
                       alt="avatar"
                       width={40}
                       height={40}
@@ -314,7 +288,7 @@ export default function PostDetailPage() {
                     />
                   ) : (
                     <span className="text-white font-bold">
-                      {(reply.authorDisplayName || reply.authorName || "P").charAt(0).toUpperCase()}
+                      {(reply.displayName || reply.authorName || "P").charAt(0).toUpperCase()}
                     </span>
                   )}
                 </div>
@@ -322,7 +296,7 @@ export default function PostDetailPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-2">
                     <span className="font-semibold text-gray-900">
-                      {reply.authorDisplayName || reply.authorName || "Peer"}
+                      {reply.displayName || reply.authorName || "Peer"}
                     </span>
                     <span className="text-xs text-gray-500">replied</span>
                   </div>

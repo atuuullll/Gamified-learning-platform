@@ -1,7 +1,7 @@
-import express from 'express';
+import express, { Router } from 'express';
 import * as contentController from '../controllers/content.controller.js';
 
-const router = express.Router();
+const router: Router = express.Router();
 
 // General content routes
 router.get('/subjects', contentController.getSubjects);

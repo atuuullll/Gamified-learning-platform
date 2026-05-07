@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { DB } from '../db/index.js';
 import type { User } from '../types.js';
+import { verifyRecaptchaToken } from '../utils/recaptcha.js';
 
 // Validation helper
 const validateEmail = (email: string): boolean => {
@@ -8,8 +9,15 @@ const validateEmail = (email: string): boolean => {
   return emailRegex.test(email);
 };
 
-export const signup = (req: Request, res: Response) => {
-  const { uid, email, displayName, photoURL } = req.body;
+export const signup = async (req: Request, res: Response) => {
+  const { uid, email, displayName, photoURL, recaptchaToken } = req.body;
+
+  if (recaptchaToken) {
+    const isValidRecaptcha = await verifyRecaptchaToken(recaptchaToken);
+    if (!isValidRecaptcha) {
+      return res.status(403).json({ message: "reCAPTCHA verification failed" });
+    }
+  }
   
   // Validation
   if (!uid || !email) {
@@ -36,7 +44,6 @@ export const signup = (req: Request, res: Response) => {
     role: "student",
     level: 1,
     xp: 0,
-    grade: undefined,
     createdAt: new Date().toISOString()
   };
 
@@ -46,8 +53,15 @@ export const signup = (req: Request, res: Response) => {
   res.status(201).json({ message: "User created", data: newUser });
 };
 
-export const signin = (req: Request, res: Response) => {
-  const { uid, email } = req.body;
+export const signin = async (req: Request, res: Response) => {
+  const { uid, email, recaptchaToken } = req.body;
+
+  if (recaptchaToken) {
+    const isValidRecaptcha = await verifyRecaptchaToken(recaptchaToken);
+    if (!isValidRecaptcha) {
+      return res.status(403).json({ message: "reCAPTCHA verification failed" });
+    }
+  }
   
   // Validation
   if (!uid || !email) {

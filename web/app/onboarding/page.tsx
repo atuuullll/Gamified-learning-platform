@@ -63,7 +63,7 @@ export default function OnboardingPage() {
             Welcome to EduManthan!
           </h1>
           <p className="text-center text-muted-foreground mb-8">
-            Let's personalize your learning journey
+            Let&apos;s personalize your learning journey
           </p>
 
           <form onSubmit={submit} className="space-y-6">
@@ -109,27 +109,6 @@ export default function OnboardingPage() {
           </p>
         </div>
       </div>
-    </main>
-  );
-}
-      <form onSubmit={submit} className="w-full max-w-md bg-card rounded-xl p-6 shadow border border-border">
-        <h1 className="text-2xl font-bold text-foreground">Tell us about you</h1>
-        <p className="text-sm text-muted-foreground mt-1">We will personalize your subjects.</p>
-        <div className="mt-4 space-y-4">
-          <div>
-            <label className="block text-sm font-medium mb-1 text-foreground">Grade/Class</label>
-            <select className="w-full border border-border bg-background rounded p-3 text-foreground" value={grade} onChange={(e) => setGrade(e.target.value)}>
-              {Array.from({ length: 12 }, (_, i) => String(i + 1)).map(g => (
-                <option key={g} value={g}>{g}</option>
-              ))}
-            </select>
-          </div>
-        </div>
-        {error && <p className="text-destructive text-sm mt-2">{error}</p>}
-        <button disabled={loading} className="mt-4 w-full bg-primary text-primary-foreground rounded p-3 font-semibold disabled:opacity-60 hover:bg-primary/90 transition-colors">
-          {loading ? "Saving..." : "Continue"}
-        </button>
-      </form>
     </main>
   );
 }

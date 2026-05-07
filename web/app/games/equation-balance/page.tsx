@@ -430,7 +430,7 @@ export default function EquationBalanceGame() {
                                     <XCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
                                     <h3 className="text-2xl font-bold text-gray-900 mb-2">Not Balanced Yet</h3>
                                     <p className="text-gray-600 mb-6">
-                                        The atoms don't match on both sides. Check your coefficients and try again!
+                                        The atoms don&apos;t match on both sides. Check your coefficients and try again!
                                     </p>
                                 </>
                             )}

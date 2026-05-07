@@ -1,10 +1,9 @@
 "use client"
 import { useEffect, useState } from "react"
-import { getUserSubjects, getSession, getAllMissions, signout } from "@/app/components/api"
+import { getUserSubjects, getSession, getAllMissions } from "@/app/components/api"
 import Link from "next/link"
-import { Trophy, Zap, BookOpen, Target, Star, TrendingUp, Award, Users, LogOut, Sparkles } from "lucide-react"
+import { Trophy, Zap, BookOpen, Target, Star, TrendingUp, Award, Sparkles } from "lucide-react"
 import { toast } from "sonner"
-import { useRouter } from "next/navigation"
 
 type Subject = { id: string; name: string }
 type Mission = { id: string; title: string; description?: string }
@@ -15,7 +14,6 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [userStatus, setUserStatus] = useState<{ level: number; xp: number; displayName?: string } | null>(null)
-  const router = useRouter()
 
   useEffect(() => {
     ;(async () => {
@@ -50,17 +48,6 @@ export default function Dashboard() {
     })()
   }, [])
 
-  const handleLogout = async () => {
-    try {
-      await signout()
-      toast.success("Logged out successfully")
-      router.push("/")
-      router.refresh()
-    } catch (error) {
-      toast.error("Failed to logout")
-    }
-  }
-
   const getProgressToNextLevel = (xp: number) => {
     const xpPerLevel = 1000
     const currentLevelXp = xp % xpPerLevel
@@ -89,20 +76,19 @@ export default function Dashboard() {
   return (
     <main className="min-h-[calc(100dvh-64px)] bg-background p-4 sm:p-6">
       <div className="max-w-6xl mx-auto space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+        <div className="flex flex-col gap-4 rounded-2xl border border-border bg-card/80 p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="min-w-0">
+            <h1 className="break-words text-3xl font-bold leading-tight bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent sm:text-4xl">
               Welcome back, {userStatus?.displayName}!
             </h1>
             <p className="text-muted-foreground mt-1">Ready to continue your learning adventure?</p>
           </div>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-all duration-200 active:scale-95 font-medium"
-          >
-            <LogOut className="w-4 h-4" />
-            Logout
-          </button>
+          {userStatus && (
+            <div className="flex shrink-0 items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground">
+              <Sparkles className="h-4 w-4 text-yellow-500" />
+              Level {userStatus.level}
+            </div>
+          )}
         </div>
 
         {userStatus && (

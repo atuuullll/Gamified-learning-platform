@@ -1,7 +1,7 @@
-import express from 'express';
+import express, { Router } from 'express';
 import * as authController from '../controllers/auth.controller.js';
 
-const router = express.Router();
+const router: Router = express.Router();
 
 router.post('/user/signup', authController.signup);
 router.post('/user/signin', authController.signin);

@@ -535,7 +535,7 @@ export default function VirtualLabGame() {
                         <Trophy className="w-20 h-20 text-yellow-500 mx-auto mb-6" />
                         <h2 className="text-3xl font-bold text-gray-900 mb-4">Lab Exploration Complete!</h2>
                         <p className="text-xl text-gray-600 mb-2">Final Score: {score} XP</p>
-                        <p className="text-lg text-gray-500 mb-8">You've discovered all the amazing science facts in the lab!</p>
+                        <p className="text-lg text-gray-500 mb-8">You&apos;ve discovered all the amazing science facts in the lab!</p>
 
                         <div className="flex flex-col sm:flex-row gap-4">
                             <button

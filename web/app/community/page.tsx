@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useState } from "react"
 import { createPostApi, getCloudinarySignatureApi, listPosts, upvote, downvote, getSession } from "../components/api"
+import type { Post as ApiPost } from "../components/api"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -64,7 +65,7 @@ export default function CommunityPage() {
       setLoading(true)
       const data = await listPosts()
       // Transform API posts to UI posts if needed
-      const transformedPosts = data.map((p: any) => ({
+      const transformedPosts = data.map((p: ApiPost) => ({
         id: p._id,
         authorId: p.authorId,
         authorName: p.authorName,
@@ -134,7 +135,7 @@ export default function CommunityPage() {
 
       // Optimistic refresh
       const newPosts = await listPosts()
-      const transformedPosts = newPosts.map((p: any) => ({
+      const transformedPosts = newPosts.map((p: ApiPost) => ({
         id: p._id,
         authorId: p.authorId,
         authorName: p.authorName,
@@ -169,7 +170,7 @@ export default function CommunityPage() {
         prev.map((p) => (p.id === postId ? { ...p, upvoteCount: p.upvoteCount + 1 } : p)),
       )
       const refreshed = await listPosts()
-      const transformedPosts = refreshed.map((p: any) => ({
+      const transformedPosts = refreshed.map((p: ApiPost) => ({
         id: p._id,
         authorId: p.authorId,
         authorName: p.authorName,
@@ -195,7 +196,7 @@ export default function CommunityPage() {
         prev.map((p) => (p.id === postId ? { ...p, downvoteCount: p.downvoteCount + 1 } : p)),
       )
       const refreshed = await listPosts()
-      const transformedPosts = refreshed.map((p: any) => ({
+      const transformedPosts = refreshed.map((p: ApiPost) => ({
         id: p._id,
         authorId: p.authorId,
         authorName: p.authorName,

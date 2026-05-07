@@ -1,6 +1,49 @@
+"use client"
+
+import { useEffect, useState } from "react"
 import { BookOpen, Users, Trophy, Zap, Star, ArrowRight, Play, Target, Award } from "lucide-react"
+import { getSession } from "@/app/components/api"
 
 export default function HomePage() {
+  const [cta, setCta] = useState({
+    isAuthed: false,
+    primaryHref: "/signup",
+    secondaryHref: "/signin",
+  })
+
+  useEffect(() => {
+    let isMounted = true
+
+    ;(async () => {
+      try {
+        const session = await getSession()
+        const user = session?.message?.user
+
+        if (!isMounted || !session?.message?.isAuthenticated) {
+          return
+        }
+
+        setCta({
+          isAuthed: true,
+          primaryHref: user?.grade ? "/dashboard" : "/onboarding",
+          secondaryHref: "/community",
+        })
+      } catch {
+        if (isMounted) {
+          setCta({
+            isAuthed: false,
+            primaryHref: "/signup",
+            secondaryHref: "/signin",
+          })
+        }
+      }
+    })()
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
   return (
     <main className="min-h-[calc(100dvh-64px)]">
       <section className="relative bg-gradient-to-br from-gradient-start to-gradient-end text-white overflow-hidden transition-colors duration-500">
@@ -33,17 +76,18 @@ export default function HomePage() {
             <div className="mt-10 flex flex-col items-center justify-center gap-4">
               <div className="flex justify-center items-center gap-4">
                 <a
-                  href="/signup"
+                  href={cta.primaryHref}
                   className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-white text-indigo-700 font-bold px-8 py-4 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
                 >
                   <Play className="w-5 h-5" />
-                  Start Learning Now
+                  {cta.isAuthed ? "Continue Learning" : "Start Learning Now"}
                 </a>
                 <a
-                  href="/signin"
+                  href={cta.secondaryHref}
                   className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl border-2 border-white/70 text-white font-bold px-8 py-4 hover:bg-white/10 transition-all duration-300 hover:scale-105 active:scale-95"
                 >
-                  <ArrowRight className="w-5 h-5" />I have an account
+                  <ArrowRight className="w-5 h-5" />
+                  {cta.isAuthed ? "Community" : "I have an account"}
                 </a>
               </div>
               <div className="animate-bounce mt-5">
@@ -246,11 +290,11 @@ export default function HomePage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="/signup"
+              href={cta.primaryHref}
               className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-white text-indigo-700 font-bold px-8 py-4 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
             >
               <Zap className="w-5 h-5" />
-              Start Your Journey
+              {cta.isAuthed ? "Continue Learning" : "Start Your Journey"}
             </a>
             <p className="text-sm opacity-75">Free to join • No credit card required</p>
           </div>

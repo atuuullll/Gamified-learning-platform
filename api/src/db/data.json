@@ -60,7 +60,8 @@
       "role": "student",
       "level": 1,
       "xp": 0,
-      "createdAt": "2025-12-10T15:01:15.213Z"
+      "createdAt": "2025-12-10T15:01:15.213Z",
+      "grade": 1
     },
     {
       "id": "test-user-123",
@@ -72,6 +73,27 @@
       "xp": 0,
       "createdAt": "2025-12-19T15:07:38.806Z",
       "grade": 10
+    },
+    {
+      "id": "pX8D2JCxxQXk4uwBGLD3GACsJyr2",
+      "email": "klaussy01@gmail.com",
+      "name": "klausy",
+      "displayName": "klausy",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2026-05-07T11:08:00.856Z",
+      "grade": 11
+    },
+    {
+      "id": "pxEjpqJTvbPIupflAHgk2BltfhU2",
+      "email": "atul062004@gmail.com",
+      "name": "atul062004",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2026-05-07T11:21:09.168Z",
+      "grade": 4
     }
   ],
   "posts": [

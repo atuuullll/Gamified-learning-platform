@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# 🚀 Firebase Emulator + Development Servers Startup Script
-# Starts all required services for local development
+# 🚀 Development Servers Startup Script
+# Starts all required services for local development with production Firebase
 
 set -e
 
@@ -19,12 +19,6 @@ echo ""
 
 # Check if required tools are installed
 echo -e "${YELLOW}✓ Checking prerequisites...${NC}"
-
-if ! command -v firebase &> /dev/null; then
-    echo -e "${RED}✗ Firebase CLI not found${NC}"
-    echo "  Install with: npm install -g firebase-tools"
-    exit 1
-fi
 
 if ! command -v node &> /dev/null; then
     echo -e "${RED}✗ Node.js not found${NC}"
@@ -45,33 +39,18 @@ echo ""
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_DIR"
 
-# Kill any existing processes on ports 5000, 3000, 9099
+# Kill any existing processes on ports 5000, 3000
 cleanup() {
     echo -e "${YELLOW}🛑 Cleaning up...${NC}"
-    lsof -ti:5000,3000,9099 2>/dev/null | xargs kill -9 2>/dev/null || true
+    lsof -ti:5000,3000 2>/dev/null | xargs kill -9 2>/dev/null || true
 }
 
 trap cleanup EXIT
 
 echo -e "${BLUE}📋 Services to start:${NC}"
-echo "   1. Firebase Emulator (port 9099)"
-echo "   2. API Server (port 5000)"
-echo "   3. Web Server (port 3000)"
-echo ""
-
-# Start Firebase Emulator
-echo -e "${YELLOW}🔥 Starting Firebase Emulator...${NC}"
-firebase emulators:start --only auth --project gamified-learning-platfo-4c09a &
-EMULATOR_PID=$!
-sleep 3  # Wait for emulator to start
-
-if ps -p $EMULATOR_PID > /dev/null; then
-    echo -e "${GREEN}✓ Firebase Emulator started (PID: $EMULATOR_PID)${NC}"
-else
-    echo -e "${RED}✗ Failed to start Firebase Emulator${NC}"
-    exit 1
-fi
-
+echo "   1. API Server (port 5000)"
+echo "   2. Web Server (port 3000)"
+echo "   3. Firebase: Production mode"
 echo ""
 
 # Start API Server
@@ -117,9 +96,9 @@ echo -e "${BLUE}╚════════════════════�
 echo ""
 
 echo -e "${YELLOW}📊 Service Status:${NC}"
-echo -e "   ${GREEN}✓${NC} Firebase Emulator: ${BLUE}http://localhost:9099${NC}"
 echo -e "   ${GREEN}✓${NC} API Server:       ${BLUE}http://localhost:5000${NC}"
 echo -e "   ${GREEN}✓${NC} Web Server:       ${BLUE}http://localhost:3000${NC}"
+echo -e "   ${GREEN}✓${NC} Firebase:         ${BLUE}Production mode${NC}"
 echo ""
 
 echo -e "${YELLOW}🧪 Test Authentication:${NC}"
@@ -128,7 +107,7 @@ echo -e "   2. Sign up with:"
 echo -e "      - Display Name: ${BLUE}Test User${NC}"
 echo -e "      - Email: ${BLUE}test@example.com${NC}"
 echo -e "      - Password: ${BLUE}Test123456${NC}"
-echo -e "   3. Should redirect to dashboard ✅"
+echo -e "   3. Should redirect to home page ✅"
 echo ""
 
 echo -e "${YELLOW}⏹️  To stop all services:${NC}"

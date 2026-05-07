@@ -16,11 +16,11 @@ export default function SigninPage() {
     try {
       // Sync with backend
       await api.post("/api/v1/auth/user/signin", { uid, email });
-      window.location.href = "/dashboard";
+      window.location.href = "/";
     } catch (err) {
       console.error("Backend sync failed", err);
-      // Still redirect to dashboard as Firebase auth is successful
-      window.location.href = "/dashboard";
+      // Still redirect home as Firebase auth is successful
+      window.location.href = "/";
     }
   };
 
@@ -138,7 +138,7 @@ export default function SigninPage() {
           </button>
         </form>
         <p className="text-center mt-6 text-muted-foreground">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <a href="/signup" className="text-indigo-600 hover:text-indigo-700 font-semibold hover:underline">
             Create one
           </a>

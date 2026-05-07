@@ -15,11 +15,10 @@ export default function SignupPage() {
     const handlePostSignup = async (uid: string, email: string, displayName: string) => {
         try {
             await api.post("/api/v1/auth/user/signup", { uid, email, displayName });
-            // Redirect to dashboard instead of signin, as they are already logged in
-            window.location.href = "/dashboard";
+            window.location.href = "/";
         } catch (err) {
             console.error("Backend sync failed", err);
-            window.location.href = "/dashboard";
+            window.location.href = "/";
         }
     };
 
@@ -48,7 +47,7 @@ export default function SignupPage() {
             if (user) {
                 // For Google Sign In, we use 'signin' endpoint which does lazy creation
                 await api.post("/api/v1/auth/user/signin", { uid: user.uid, email: user.email! });
-                window.location.href = "/dashboard";
+                window.location.href = "/";
             }
         } catch (err: unknown) {
             const message = err instanceof Error ? err.message : "Google Sign In failed"
