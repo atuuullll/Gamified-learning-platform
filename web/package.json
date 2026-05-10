@@ -6,7 +6,7 @@
         "dev": "next dev --turbopack",
         "build": "next build --turbopack",
         "start": "next start",
-        "lint": "eslint --ignore-pattern next.config.cjs"
+        "lint": "eslint"
     },
     "dependencies": {
         "@hookform/resolvers": "^3.10.0",

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { BookOpen, Users, Trophy, Zap, Star, ArrowRight, Play, Target, Award } from "lucide-react"
-import { getSession } from "@/app/components/api"
+import { getSession } from "@/lib/api"
 
 export default function HomePage() {
   const [cta, setCta] = useState({

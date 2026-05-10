@@ -29,7 +29,7 @@ Your `.env` file contains:
 FIREBASE_TYPE=service_account
 FIREBASE_PROJECT_ID=gamified-learning-platfo-4c09a
 FIREBASE_PRIVATE_KEY_ID=5f32d85b1de67dac40c5436a80ac915c7c068140
-FIREBASE_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----...
+FIREBASE_PRIVATE_KEY=your_firebase_private_key_with_escaped_newlines
 FIREBASE_CLIENT_EMAIL=firebase-adminsdk-fbsvc@...
 FIREBASE_CLIENT_ID=103865035363232806509
 FIREBASE_AUTH_URI=https://accounts.google.com/o/oauth2/auth
@@ -64,7 +64,7 @@ FIREBASE_UNIVERSE_DOMAIN=googleapis.com
 ```typescript
 // ❌ WRONG - Don't hardcode credentials
 const credentials = {
-  "private_key": "-----BEGIN PRIVATE KEY-----..."
+  "private_key": "your_firebase_private_key"
 }
 ```
 
@@ -130,7 +130,7 @@ pnpm dev
 
 2. Example with Docker:
 ```dockerfile
-ENV FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----..."
+ENV FIREBASE_PRIVATE_KEY="your_firebase_private_key_with_escaped_newlines"
 ENV FIREBASE_CLIENT_EMAIL="firebase-adminsdk-fbsvc@..."
 ```
 

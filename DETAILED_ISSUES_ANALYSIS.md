@@ -8,7 +8,7 @@
 
 **Problem:**
 ```typescript
-const GEMINI_API_KEY = "AIzaSyAEN-hOL9-5dC6F9l5fLlDC0sorwtvk2bw";
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 ```
 
 **Impact:** 

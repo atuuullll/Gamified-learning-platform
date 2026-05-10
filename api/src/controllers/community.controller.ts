@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express';
 import { DB } from '../db/index.js';
+import { createCloudinaryUploadSignature } from '../services/cloudinary.service.js';
 
 export const getPosts = (req: Request, res: Response) => {
   const db = DB.read();
@@ -149,7 +150,5 @@ export const addReply = (req: Request, res: Response) => {
 };
 
 export const getCloudinarySignature = (req: Request, res: Response) => {
-  // In a real app, use CLOUDINARY_API_SECRET from environment
-  const timestamp = Math.floor(Date.now() / 1000);
-  res.json({ signature: "mock-signature", timestamp });
+  res.json(createCloudinaryUploadSignature());
 };

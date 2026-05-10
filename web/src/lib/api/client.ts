@@ -1,6 +1,6 @@
 "use client";
 import axios from "axios";
-import { auth } from "./FirebaseClient";
+import { auth } from "@/lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
 import type { User as FirebaseUser } from "firebase/auth";
 
@@ -171,22 +171,6 @@ interface QuizQuestion {
   question: string;
   options: string[];
   answer: string;
-}
-
-interface GameIdea {
-  [key: string]: string | number | boolean;
-}
-
-interface Lesson {
-  id: string;
-  chapterId: string;
-  title: string;
-  description?: string;
-  type: string;
-  lessonContent?: string;
-  quizQuestions?: QuizQuestion[];
-  gameIdea?: GameIdea;
-  createdAt: string;
 }
 
 interface Mission {

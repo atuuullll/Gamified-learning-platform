@@ -1,7 +1,7 @@
 "use client"
-import { useEffect, useMemo, useState } from "react"
-import { addReply, listReplies, upvote, downvote, getSession, getPostById } from "../../components/api"
-import type { Post, Reply, User } from "../../components/api"
+import { useEffect, useState } from "react"
+import { addReply, listReplies, upvote, downvote, getSession, getPostById } from "@/lib/api"
+import type { Post, Reply } from "@/lib/api"
 import { useParams } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
@@ -22,8 +22,6 @@ export default function PostDetailPage() {
     username?: string
     email?: string
   } | null>(null)
-
-  const mockUser = useMemo(() => ({ id: "demo-user", name: "Demo User" }), [])
 
   useEffect(() => {
     ; (async () => {

@@ -30,10 +30,10 @@ echo ""
 
 # Check 3: Verify Firebase configuration exists
 echo "3️⃣  Checking Firebase configuration..."
-if grep -q "firebaseConfig" web/app/components/FirebaseClient.ts; then
-    echo "✅ Firebase config found in FirebaseClient.ts"
-    FIREBASE_PROJECT=$(grep -o '"projectId": "[^"]*"' web/app/components/FirebaseClient.ts | cut -d'"' -f4)
-    echo "   Project ID: $FIREBASE_PROJECT"
+if grep -q "firebaseConfig" web/src/lib/firebase/client.ts; then
+    echo "✅ Firebase config found in web/src/lib/firebase/client.ts"
+    FIREBASE_PROJECT=$(grep "NEXT_PUBLIC_FIREBASE_PROJECT_ID" web/.env.local 2>/dev/null | cut -d'=' -f2)
+    echo "   Project ID: ${FIREBASE_PROJECT:-not configured in web/.env.local}"
 else
     echo "❌ Firebase config NOT found"
 fi
@@ -58,7 +58,7 @@ echo ""
 echo "5️⃣  Checking authentication API endpoints..."
 ENDPOINTS=("signup" "signin" "session")
 for endpoint in "${ENDPOINTS[@]}"; do
-    if grep -q "'/auth/user/$endpoint'" api/src/routes/auth.routes.ts; then
+    if grep -q "'/user/$endpoint'" api/src/routes/auth.routes.ts; then
         echo "✅ /api/v1/auth/user/$endpoint endpoint exists"
     else
         echo "❌ /api/v1/auth/user/$endpoint endpoint missing"
@@ -86,8 +86,8 @@ echo "   → Authentication → Settings → Authorized domains"
 echo "   → Add: localhost, 127.0.0.1, localhost:3000"
 echo ""
 echo "❌ CORS error?"
-echo "   → Check api/src/middleware/security.ts"
-echo "   → Ensure localhost:3000 is in CORS whitelist"
+echo "   → Check CORS_ORIGINS in api/.env"
+echo "   → Ensure http://localhost:3000 is listed"
 echo ""
 echo "❌ Network error?"
 echo "   → Verify both servers are running"

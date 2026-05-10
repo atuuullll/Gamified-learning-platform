@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import { api } from '@/app/components/api';
+import { api } from '@/lib/api';
 
 export default function GenerateMissionPage() {
     const [topic, setTopic] = useState('');

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { ChevronRight, BookOpen, ArrowLeft, Zap, Trophy } from "lucide-react"
-import { api } from "@/app/components/api"
+import { api } from "@/lib/api"
 
 // Define types for our data
 interface Chapter {

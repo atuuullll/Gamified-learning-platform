@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { api } from "@/app/components/api"
+import { api } from "@/lib/api"
 import {
   BookOpen,
   Target,
@@ -57,7 +57,7 @@ export default function MissionPage({ params }: PageParams) {
       try {
         const resolvedParams = await Promise.resolve(params);
         if (!cancelled) setMissionId(resolvedParams?.missionId ?? "");
-      } catch (e) {
+      } catch {
         if (!cancelled) setError("Failed to resolve route params")
       }
     })()

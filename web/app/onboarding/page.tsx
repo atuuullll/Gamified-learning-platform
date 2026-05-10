@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { onboardingApi, getSession } from "@/app/components/api";
+import { onboardingApi, getSession } from "@/lib/api";
 import { BookOpen, Award, Target } from "lucide-react";
 import { toast } from "sonner";
-
-type Subject = { id: string; name: string };
 
 export default function OnboardingPage() {
   const [grade, setGrade] = useState<string>("8");

@@ -1,7 +1,7 @@
 "use client"
 import { useEffect, useState } from "react"
-import { createPostApi, getCloudinarySignatureApi, listPosts, upvote, downvote, getSession } from "../components/api"
-import type { Post as ApiPost } from "../components/api"
+import { createPostApi, getCloudinarySignatureApi, listPosts, upvote, downvote, getSession } from "@/lib/api"
+import type { Post as ApiPost } from "@/lib/api"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -63,6 +63,7 @@ export default function CommunityPage() {
   async function fetchData() {
     try {
       setLoading(true)
+      setError(null)
       const data = await listPosts()
       // Transform API posts to UI posts if needed
       const transformedPosts = data.map((p: ApiPost) => ({
@@ -82,7 +83,8 @@ export default function CommunityPage() {
       if (session?.message?.isAuthenticated) {
          setUser(session.message.user as User)
       }
-    } catch (e) {
+    } catch {
+      setError("Failed to load posts")
       toast.error("Failed to load posts")
     } finally {
       setLoading(false)
@@ -123,7 +125,7 @@ export default function CommunityPage() {
         attachmentPublicId = upload.public_id
       }
 
-      const created = await createPostApi({
+      await createPostApi({
         authorId: user?.id || "",
         displayName: user?.displayName || user?.name || user?.username || user?.email,
         content,

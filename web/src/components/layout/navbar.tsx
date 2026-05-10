@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { getSession, signout } from "@/app/components/api"
+import { getSession, signout } from "@/lib/api"
 import { BookOpen, Users, LayoutDashboard, LogIn, UserPlus, Menu, X, LogOut } from "lucide-react"
 import { ModeToggle } from "@/components/mode-toggle"
 import { Button } from "@/components/ui/button"

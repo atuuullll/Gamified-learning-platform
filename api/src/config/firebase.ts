@@ -1,5 +1,6 @@
 import admin from 'firebase-admin';
 import type { DecodedIdToken, UserRecord } from 'firebase-admin/auth';
+import { env } from './env.js';
 
 /**
  * Initialize Firebase Admin SDK with credentials from environment variables
@@ -7,17 +8,17 @@ import type { DecodedIdToken, UserRecord } from 'firebase-admin/auth';
  */
 export function initializeFirebase() {
   const serviceAccount = {
-    type: process.env.FIREBASE_TYPE,
-    project_id: process.env.FIREBASE_PROJECT_ID,
-    private_key_id: process.env.FIREBASE_PRIVATE_KEY_ID,
-    private_key: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-    client_email: process.env.FIREBASE_CLIENT_EMAIL,
-    client_id: process.env.FIREBASE_CLIENT_ID,
-    auth_uri: process.env.FIREBASE_AUTH_URI,
-    token_uri: process.env.FIREBASE_TOKEN_URI,
-    auth_provider_x509_cert_url: process.env.FIREBASE_AUTH_PROVIDER_X509_CERT_URL,
-    client_x509_cert_url: process.env.FIREBASE_CLIENT_X509_CERT_URL,
-    universe_domain: process.env.FIREBASE_UNIVERSE_DOMAIN,
+    type: env.firebase.type,
+    project_id: env.firebase.projectId,
+    private_key_id: env.firebase.privateKeyId,
+    private_key: env.firebase.privateKey,
+    client_email: env.firebase.clientEmail,
+    client_id: env.firebase.clientId,
+    auth_uri: env.firebase.authUri,
+    token_uri: env.firebase.tokenUri,
+    auth_provider_x509_cert_url: env.firebase.authProviderX509CertUrl,
+    client_x509_cert_url: env.firebase.clientX509CertUrl,
+    universe_domain: env.firebase.universeDomain,
   } as admin.ServiceAccount;
 
   if (!admin.apps.length) {
@@ -25,8 +26,8 @@ export function initializeFirebase() {
       credential: admin.credential.cert(serviceAccount),
     };
     
-    if (process.env.FIREBASE_PROJECT_ID) {
-      appConfig.projectId = process.env.FIREBASE_PROJECT_ID;
+    if (env.firebase.projectId) {
+      appConfig.projectId = env.firebase.projectId;
     }
     
     admin.initializeApp(appConfig);

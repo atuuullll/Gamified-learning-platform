@@ -1,3 +1,5 @@
+import { env } from '../config/env.js';
+
 /**
  * reCAPTCHA verification utility
  * Verifies reCAPTCHA v3 tokens on the server side
@@ -5,7 +7,7 @@
 
 export async function verifyRecaptchaToken(token: string): Promise<boolean> {
   try {
-    const secretKey = process.env.RECAPTCHA_SECRET_KEY;
+    const secretKey = env.recaptchaSecretKey;
     
     if (!secretKey) {
       console.warn("⚠️ reCAPTCHA secret key not configured");

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { ChevronRight, Zap, ArrowLeft, Target, Trophy, Star } from "lucide-react"
-import { api } from "@/app/components/api"
+import { api } from "@/lib/api"
 
 // Define types for our data
 interface Mission {

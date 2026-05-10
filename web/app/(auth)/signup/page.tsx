@@ -4,8 +4,8 @@ import type React from "react"
 
 import { User, Mail, Lock, Sparkles, ArrowRight } from "lucide-react"
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth"
-import { auth, signInWithGoogleAndGetIdToken } from "@/app/components/FirebaseClient"
-import { api } from "@/app/components/api"
+import { auth, signInWithGoogleAndGetIdToken } from "@/lib/firebase"
+import { api } from "@/lib/api"
 
 export default function SignupPage() {
     const [form, setForm] = useState({ email: "", password: "", displayName: "" })

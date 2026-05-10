@@ -32,13 +32,13 @@
 
 ```typescript
 const firebaseConfig = {
-  apiKey: "AIzaSyAxk1bjikNTW57l-krY73yLLSAPp-02QFk",
-  authDomain: "gamified-learning-platfo-4c09a.firebaseapp.com",  ✅ IN USE
-  projectId: "gamified-learning-platfo-4c09a",                    ✅ IN USE
-  storageBucket: "gamified-learning-platfo-4c09a.firebasestorage.app",
-  messagingSenderId: "34572756973",
-  appId: "1:34572756973:web:ace254a7abb6084febe9e4",
-  measurementId: "G-5B8Q0JBDTX"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 ```
 
@@ -107,7 +107,7 @@ Current Status: ✅ IN ACTIVE USE
 
 ### Method 1: Check API Endpoint
 ```bash
-curl https://identitytoolkit.googleapis.com/v1/projects/gamified-learning-platfo-4c09a/config?key=AIzaSyAxk1bjikNTW57l-krY73yLLSAPp-02QFk
+curl "https://identitytoolkit.googleapis.com/v1/projects/$NEXT_PUBLIC_FIREBASE_PROJECT_ID/config?key=$NEXT_PUBLIC_FIREBASE_API_KEY"
 
 # If domain is in use, Firebase will respond with project config
 # Expected Response: { ... projectConfig: { ... authDomain: "gamified-learning-platfo-4c09a.firebaseapp.com" } }

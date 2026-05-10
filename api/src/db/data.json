@@ -94,6 +94,15 @@
       "xp": 0,
       "createdAt": "2026-05-07T11:21:09.168Z",
       "grade": 4
+    },
+    {
+      "id": "d3ljfI8sWQhwRLkOqrZTlFOClGi2",
+      "email": "atul.rawat.aiml22@ggits.net",
+      "name": "atul.rawat.aiml22",
+      "role": "student",
+      "level": 1,
+      "xp": 0,
+      "createdAt": "2026-05-07T18:30:21.822Z"
     }
   ],
   "posts": [

@@ -1,6 +1,6 @@
 "use client"
 import { useEffect, useState } from "react"
-import { getUserSubjects, getSession, getAllMissions } from "@/app/components/api"
+import { getUserSubjects, getSession, getAllMissions } from "@/lib/api"
 import Link from "next/link"
 import { Trophy, Zap, BookOpen, Target, Star, TrendingUp, Award, Sparkles } from "lucide-react"
 import { toast } from "sonner"
