@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { use, useState, useEffect } from "react"
 import { ChevronRight, BookOpen, ArrowLeft, Zap, Trophy } from "lucide-react"
 import { api } from "@/lib/api"
 
@@ -12,13 +12,13 @@ interface Chapter {
 }
 
 interface PageParams {
-    params: {
+    params: Promise<{
         subjectId: string
-    }
+    }>
 }
 
 export default function SubjectPage({ params }: PageParams) {
-    const { subjectId } = params
+    const { subjectId } = use(params)
     const [chapters, setChapters] = useState<Chapter[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)

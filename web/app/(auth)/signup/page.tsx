@@ -6,15 +6,16 @@ import { User, Mail, Lock, Sparkles, ArrowRight } from "lucide-react"
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth"
 import { auth, signInWithGoogleAndGetIdToken } from "@/lib/firebase"
 import { api } from "@/lib/api"
+import { executeRecaptcha } from "@/lib/recaptcha"
 
 export default function SignupPage() {
     const [form, setForm] = useState({ email: "", password: "", displayName: "" })
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState<string | null>(null)
 
-    const handlePostSignup = async (uid: string, email: string, displayName: string) => {
+    const handlePostSignup = async (uid: string, email: string, displayName: string, recaptchaToken?: string | null) => {
         try {
-            await api.post("/api/v1/auth/user/signup", { uid, email, displayName });
+            await api.post("/api/v1/auth/user/signup", { uid, email, displayName, recaptchaToken });
             window.location.href = "/";
         } catch (err) {
             console.error("Backend sync failed", err);
@@ -27,9 +28,10 @@ export default function SignupPage() {
         setLoading(true)
         setError(null)
         try {
+            const recaptchaToken = await executeRecaptcha("signup")
             const userCredential = await createUserWithEmailAndPassword(auth, form.email, form.password);
             await updateProfile(userCredential.user, { displayName: form.displayName });
-            await handlePostSignup(userCredential.user.uid, userCredential.user.email!, form.displayName);
+            await handlePostSignup(userCredential.user.uid, userCredential.user.email!, form.displayName, recaptchaToken);
         } catch (err: unknown) {
             const message = err instanceof Error ? err.message : "Something went wrong"
             setError(message)
@@ -42,11 +44,12 @@ export default function SignupPage() {
         setLoading(true);
         setError(null);
         try {
+            const recaptchaToken = await executeRecaptcha("signup")
             await signInWithGoogleAndGetIdToken();
             const user = auth.currentUser;
             if (user) {
                 // For Google Sign In, we use 'signin' endpoint which does lazy creation
-                await api.post("/api/v1/auth/user/signin", { uid: user.uid, email: user.email! });
+                await api.post("/api/v1/auth/user/signin", { uid: user.uid, email: user.email!, recaptchaToken });
                 window.location.href = "/";
             }
         } catch (err: unknown) {

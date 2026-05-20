@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from "react"
 import { Calculator, ArrowLeft, Trophy, Star, Play, Pause, RotateCcw, Zap, Target } from "lucide-react"
 import Link from "next/link"
+import { submitGameResult } from "@/lib/api"
+import { toast } from "sonner"
 
 interface Question {
     question: string
@@ -23,6 +25,10 @@ export default function MathDashPage() {
     const [maxStreak, setMaxStreak] = useState(0)
     const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null)
     const [answerFeedback, setAnswerFeedback] = useState<"correct" | "incorrect" | null>(null)
+    const [xpGained, setXpGained] = useState(0)
+    const [leveledUp, setLeveledUp] = useState(false)
+    const [newLevel, setNewLevel] = useState(0)
+    const [isSubmitting, setIsSubmitting] = useState(false)
 
     // Generate random math question
     const generateQuestion = useCallback((): Question => {
@@ -99,6 +105,9 @@ export default function MathDashPage() {
         setCurrentQuestion(generateQuestion())
         setSelectedAnswer(null)
         setAnswerFeedback(null)
+        setXpGained(0)
+        setLeveledUp(false)
+        setNewLevel(0)
     }
 
     // Handle answer selection
@@ -156,6 +165,42 @@ export default function MathDashPage() {
             if (interval) clearInterval(interval)
         }
     }, [gameState, timeLeft])
+
+    // Submit game result when finished
+    useEffect(() => {
+        const submitResult = async () => {
+            if (gameState !== "finished" || isSubmitting) return
+
+            setIsSubmitting(true)
+            try {
+                const accuracy = getAccuracy()
+                const response = await submitGameResult({
+                    gameName: "Math Dash",
+                    score,
+                    accuracy,
+                    questionsAnswered,
+                    correctAnswers,
+                    maxStreak,
+                    timeLeft: 0,
+                    totalTime: 60
+                })
+
+                if (response.data) {
+                    setXpGained(response.data.xpGained)
+                    setLeveledUp(response.data.leveledUp)
+                    setNewLevel(response.data.newLevel)
+                    toast.success(`+${response.data.xpGained} XP earned!${response.data.leveledUp ? ` 🎉 Level up to ${response.data.newLevel}!` : ""}`)
+                }
+            } catch (error) {
+                console.error("Failed to submit game result:", error)
+                toast.error("Failed to save your score")
+            } finally {
+                setIsSubmitting(false)
+            }
+        }
+
+        submitResult()
+    }, [gameState])
 
     // Pause/Resume game
     const togglePause = () => {
@@ -367,14 +412,43 @@ export default function MathDashPage() {
                 {gameState === "finished" && (
                     <div className="text-center">
                         <div className="bg-card rounded-2xl p-8 shadow-lg border border-border">
-                            <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl mb-6">
-                                <Trophy className="w-10 h-10 text-white" />
-                            </div>
+                            {leveledUp ? (
+                                <div className="mb-6 animate-pulse">
+                                    <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl">
+                                        <Trophy className="w-10 h-10 text-white animate-bounce" />
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-500 rounded-2xl mb-6">
+                                    <Trophy className="w-10 h-10 text-white" />
+                                </div>
+                            )}
 
-                            <h2 className="text-3xl font-bold text-card-foreground mb-4">Time&apos;s Up!</h2>
+                            {leveledUp ? (
+                                <h2 className="text-4xl font-bold text-card-foreground mb-2">🎉 Level Up! 🎉</h2>
+                            ) : (
+                                <h2 className="text-3xl font-bold text-card-foreground mb-4">Time&apos;s Up!</h2>
+                            )}
+                            
+                            {leveledUp && (
+                                <p className="text-2xl font-bold text-yellow-600 mb-4">You reached Level {newLevel}!</p>
+                            )}
+
                             <p className="text-lg text-muted-foreground mb-8">
-                                Great job! Here&apos;s how you performed in this math dash.
+                                {leveledUp ? "Congratulations on your amazing performance!" : "Great job! Here&apos;s how you performed in this math dash."}
                             </p>
+
+                            {/* XP Earned Box */}
+                            {xpGained > 0 && (
+                                <div className="mb-8 p-6 bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl border-2 border-purple-300">
+                                    <p className="text-sm text-purple-700 font-semibold mb-2">EXPERIENCE EARNED</p>
+                                    <div className="flex items-center justify-center gap-2">
+                                        <Zap className="w-8 h-8 text-yellow-500" />
+                                        <p className="text-4xl font-bold text-purple-700">+{xpGained}</p>
+                                        <p className="text-2xl text-purple-600">XP</p>
+                                    </div>
+                                </div>
+                            )}
 
                             {/* Final Stats */}
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">

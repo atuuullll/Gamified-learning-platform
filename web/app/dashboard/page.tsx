@@ -15,37 +15,50 @@ export default function Dashboard() {
   const [error, setError] = useState<string | null>(null)
   const [userStatus, setUserStatus] = useState<{ level: number; xp: number; displayName?: string } | null>(null)
 
+  const loadUserData = async () => {
+    try {
+      const [subjectsRes, missionsRes, sessionRes] = await Promise.all([
+        getUserSubjects(),
+        getAllMissions(),
+        getSession(),
+      ])
+      
+      setSubjects(subjectsRes)
+      setMissions(missionsRes)
+      
+      const user = sessionRes?.message?.user
+      if (!user?.grade) {
+        window.location.href = "/onboarding"
+        return
+      }
+      
+      setUserStatus({
+        level: user.level ?? 1,
+        xp: user.xp ?? 0,
+        displayName: user.displayName || user.name || "Student",
+      })
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : "Failed to load dashboard"
+      setError(message)
+      toast.error(message)
+    }
+  }
+
   useEffect(() => {
     ;(async () => {
-      try {
-        const [subjectsRes, missionsRes, sessionRes] = await Promise.all([
-          getUserSubjects(),
-          getAllMissions(),
-          getSession(),
-        ])
-        
-        setSubjects(subjectsRes)
-        setMissions(missionsRes)
-        
-        const user = sessionRes?.message?.user
-        if (!user?.grade) {
-          window.location.href = "/onboarding"
-          return
-        }
-        
-        setUserStatus({
-          level: user.level ?? 1,
-          xp: user.xp ?? 0,
-          displayName: user.displayName || user.name || "Student",
-        })
-      } catch (e: unknown) {
-        const message = e instanceof Error ? e.message : "Failed to load dashboard"
-        setError(message)
-        toast.error(message)
-      } finally {
-        setLoading(false)
-      }
+      await loadUserData()
+      setLoading(false)
     })()
+  }, [])
+
+  // Refresh user data when page regains focus (e.g., returning from game)
+  useEffect(() => {
+    const handleFocus = () => {
+      loadUserData()
+    }
+
+    window.addEventListener("focus", handleFocus)
+    return () => window.removeEventListener("focus", handleFocus)
   }, [])
 
   const getProgressToNextLevel = (xp: number) => {
@@ -137,21 +150,57 @@ export default function Dashboard() {
 
         {userStatus && (
           <div className="bg-card rounded-2xl p-6 shadow-lg border border-border">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-foreground">Progress to Level {userStatus.level + 1}</h3>
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h3 className="text-lg font-semibold text-foreground">Progress to Level {userStatus.level + 1}</h3>
+                <p className="text-sm text-muted-foreground mt-1">Complete games and courses to earn XP</p>
+              </div>
               <div className="flex items-center gap-1 text-yellow-500">
                 <Star className="w-4 h-4 fill-current" />
                 <span className="text-sm font-medium text-muted-foreground">
-                  {getProgressToNextLevel(userStatus.xp).currentLevelXp} /{" "}
-                  {getProgressToNextLevel(userStatus.xp).xpPerLevel} XP
+                  {getProgressToNextLevel(userStatus.xp).currentLevelXp} / {getProgressToNextLevel(userStatus.xp).xpPerLevel} XP
                 </span>
               </div>
             </div>
-            <div className="w-full bg-muted rounded-full h-3">
-              <div
-                className="bg-gradient-to-r from-indigo-500 to-purple-600 h-3 rounded-full transition-all duration-500"
-                style={{ width: `${getProgressToNextLevel(userStatus.xp).progress}%` }}
-              ></div>
+
+            {/* Main Progress Bar */}
+            <div className="mb-6">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="flex-1">
+                  <div className="w-full bg-muted rounded-full h-4 overflow-hidden">
+                    <div
+                      className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 h-4 rounded-full transition-all duration-500 shadow-lg"
+                      style={{ width: `${getProgressToNextLevel(userStatus.xp).progress}%` }}
+                    ></div>
+                  </div>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground text-right">
+                {Math.round(getProgressToNextLevel(userStatus.xp).progress)}% to Level {userStatus.level + 1}
+              </p>
+            </div>
+
+            {/* XP Breakdown */}
+            <div className="grid grid-cols-3 gap-4 mt-6 p-4 bg-muted/30 rounded-xl">
+              <div className="text-center">
+                <p className="text-2xl font-bold text-primary">{userStatus.level}</p>
+                <p className="text-xs text-muted-foreground mt-1">Current Level</p>
+              </div>
+              <div className="text-center">
+                <p className="text-2xl font-bold text-secondary">{userStatus.xp}</p>
+                <p className="text-xs text-muted-foreground mt-1">Total XP</p>
+              </div>
+              <div className="text-center">
+                <p className="text-2xl font-bold text-chart-2">{getProgressToNextLevel(userStatus.xp).xpPerLevel - getProgressToNextLevel(userStatus.xp).currentLevelXp}</p>
+                <p className="text-xs text-muted-foreground mt-1">XP Until Next</p>
+              </div>
+            </div>
+
+            {/* Tips */}
+            <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-950 rounded-xl border border-blue-200 dark:border-blue-800">
+              <p className="text-sm text-blue-900 dark:text-blue-100">
+                <span className="font-semibold">💡 Tip:</span> Play games and complete courses to earn XP and level up! Higher accuracy and streaks earn more XP.
+              </p>
             </div>
           </div>
         )}

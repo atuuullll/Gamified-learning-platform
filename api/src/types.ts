@@ -85,6 +85,32 @@ export interface QuizQuestion {
   answerIndex: number;
 }
 
+// Game Result type for tracking performance
+export interface GameResult {
+  userId: string;
+  gameName: string;
+  score: number;
+  accuracy: number; // 0-100
+  questionsAnswered: number;
+  correctAnswers: number;
+  maxStreak: number;
+  timeLeft?: number;
+  totalTime?: number;
+  xpGained: number;
+  createdAt: string;
+}
+
+// Course Progress type for tracking study
+export interface CourseProgress {
+  userId: string;
+  chapterId: string;
+  missionId: string;
+  progress: number; // 0-100
+  completedAt?: string;
+  xpGained: number;
+  createdAt: string;
+}
+
 // API Response types
 export interface ApiResponse<T> {
   message: string;

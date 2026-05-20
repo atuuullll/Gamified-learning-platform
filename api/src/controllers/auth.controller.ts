@@ -13,7 +13,7 @@ export const signup = async (req: Request, res: Response) => {
   const { uid, email, displayName, photoURL, recaptchaToken } = req.body;
 
   if (recaptchaToken) {
-    const isValidRecaptcha = await verifyRecaptchaToken(recaptchaToken);
+    const isValidRecaptcha = await verifyRecaptchaToken(recaptchaToken, "signup");
     if (!isValidRecaptcha) {
       return res.status(403).json({ message: "reCAPTCHA verification failed" });
     }
@@ -57,7 +57,7 @@ export const signin = async (req: Request, res: Response) => {
   const { uid, email, recaptchaToken } = req.body;
 
   if (recaptchaToken) {
-    const isValidRecaptcha = await verifyRecaptchaToken(recaptchaToken);
+    const isValidRecaptcha = await verifyRecaptchaToken(recaptchaToken, "signin");
     if (!isValidRecaptcha) {
       return res.status(403).json({ message: "reCAPTCHA verification failed" });
     }

@@ -18,6 +18,9 @@ export const env = {
   geminiApiKey: process.env.GEMINI_API_KEY,
   cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET,
   recaptchaSecretKey: process.env.RECAPTCHA_SECRET_KEY,
+  recaptchaEnterpriseApiKey: process.env.RECAPTCHA_ENTERPRISE_API_KEY,
+  recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY,
+  recaptchaScoreThreshold: Number(process.env.RECAPTCHA_SCORE_THRESHOLD ?? 0.5),
   firebase: {
     type: process.env.FIREBASE_TYPE,
     projectId: process.env.FIREBASE_PROJECT_ID,

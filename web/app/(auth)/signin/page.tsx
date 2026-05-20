@@ -6,16 +6,17 @@ import { Mail, Lock, Sparkles, ArrowRight } from "lucide-react"
 import { signInWithEmailAndPassword } from "firebase/auth"
 import { auth, signInWithGoogleAndGetIdToken } from "@/lib/firebase"
 import { api } from "@/lib/api"
+import { executeRecaptcha } from "@/lib/recaptcha"
 
 export default function SigninPage() {
   const [form, setForm] = useState({ email: "", password: "" })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const handlePostLogin = async (uid: string, email: string) => {
+  const handlePostLogin = async (uid: string, email: string, recaptchaToken?: string | null) => {
     try {
       // Sync with backend
-      await api.post("/api/v1/auth/user/signin", { uid, email });
+      await api.post("/api/v1/auth/user/signin", { uid, email, recaptchaToken });
       window.location.href = "/";
     } catch (err) {
       console.error("Backend sync failed", err);
@@ -29,8 +30,9 @@ export default function SigninPage() {
     setLoading(true)
     setError(null)
     try {
+      const recaptchaToken = await executeRecaptcha("signin")
       const userCredential = await signInWithEmailAndPassword(auth, form.email, form.password);
-      await handlePostLogin(userCredential.user.uid, userCredential.user.email!);
+      await handlePostLogin(userCredential.user.uid, userCredential.user.email!, recaptchaToken);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Something went wrong"
       setError(message)
@@ -43,11 +45,12 @@ export default function SigninPage() {
     setLoading(true);
     setError(null);
     try {
+      const recaptchaToken = await executeRecaptcha("signin")
       await signInWithGoogleAndGetIdToken();
       // After Google Sign In, auth.currentUser is populated
       const user = auth.currentUser;
       if (user) {
-        await handlePostLogin(user.uid, user.email!);
+        await handlePostLogin(user.uid, user.email!, recaptchaToken);
       }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Google Sign In failed"

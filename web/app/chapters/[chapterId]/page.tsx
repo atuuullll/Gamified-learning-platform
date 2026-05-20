@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { use, useState, useEffect } from "react"
 import { ChevronRight, Zap, ArrowLeft, Target, Trophy, Star } from "lucide-react"
 import { api } from "@/lib/api"
 
@@ -12,13 +12,13 @@ interface Mission {
 }
 
 interface PageParams {
-    params: {
+    params: Promise<{
         chapterId: string
-    }
+    }>
 }
 
 export default function ChapterPage({ params }: PageParams) {
-    const { chapterId } = params
+    const { chapterId } = use(params)
     const [missions, setMissions] = useState<Mission[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)

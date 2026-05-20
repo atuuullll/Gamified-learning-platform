@@ -229,3 +229,56 @@ export async function generateMissionApi(payload: {
   const { data } = await api.post("/api/v1/content/generate-mission", payload);
   return data as { message: string; missionId: string; data: Mission };
 }
+
+// --- Game Results ---
+export interface GameResultPayload {
+  gameName: string;
+  score: number;
+  accuracy: number;
+  questionsAnswered: number;
+  correctAnswers: number;
+  maxStreak: number;
+  timeLeft?: number;
+  totalTime?: number;
+}
+
+export async function submitGameResult(payload: GameResultPayload) {
+  const { data } = await api.post("/api/v1/game/results", payload);
+  return data as {
+    message: string;
+    data: {
+      xpGained: number;
+      leveledUp: boolean;
+      newLevel: number;
+      totalXP: number;
+      user: User;
+    };
+  };
+}
+
+export async function getUserGameStats() {
+  const { data } = await api.get("/api/v1/game/stats");
+  return data as {
+    message: string;
+    data: {
+      stats: Record<string, any>;
+      totalGamesPlayed: number;
+      totalXPFromGames: number;
+    };
+  };
+}
+
+export async function getGameLeaderboard(gameName: string) {
+  const { data } = await api.get(`/api/v1/game/leaderboard/${gameName}`);
+  return data as {
+    message: string;
+    data: Array<{
+      userId: string;
+      userName: string;
+      bestScore: number;
+      totalXP: number;
+      plays: number;
+      averageAccuracy: number;
+    }>;
+  };
+}
